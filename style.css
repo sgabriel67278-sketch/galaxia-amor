@@ -1,0 +1,222 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:#000;
+    font-family:'Times New Roman', Times, serif;
+}
+
+/* CANVAS */
+
+canvas{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    background:
+    radial-gradient(circle at center,
+    #050505 0%,
+    #010101 40%,
+    #000000 75%,
+    #000000 100%);
+}
+
+/* TEXTO */
+
+.centerText{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%, -50%);
+
+    text-align:center;
+
+    z-index:10;
+
+    pointer-events:none;
+
+    width:100%;
+}
+
+.centerText h1{
+
+    font-size:5rem;
+
+    color:white;
+
+    text-shadow:
+    0 0 10px #ffffff,
+    0 0 25px rgba(171, 9, 183, 0.637),
+    0 0 60px rgba(221, 17, 207, 0.763);
+
+    animation:float 5s ease-in-out infinite;
+}
+
+.centerText p{
+
+    margin:25px auto 0;
+
+    font-size:1.3rem;
+
+    color:#1b091b;
+
+    text-shadow:
+    0 0 10px #970c7d,
+    0 0 25px rgb(226, 5, 255),
+    0 0 60px rgba(226, 5, 255);
+
+    max-width:1400px;
+
+    line-height:1.8;
+
+    padding:0 30px;
+
+    min-height:180px;
+}
+
+/* EFECTO */
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* BOTON */
+
+.musicBtn{
+
+    position:absolute;
+
+    top:20px;
+
+    right:20px;
+
+    padding:15px 28px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,0.04);
+
+    color:white;
+
+    backdrop-filter:blur(12px);
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    z-index:20;
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+    0 0 12px rgba(255,255,255,0.08);
+
+    transition:0.3s;
+}
+
+.musicBtn:hover{
+
+transform:scale(1.05);
+
+    background:rgba(255,255,255,0.08);
+}
+
+/* INFO */
+
+.info{
+
+    position:absolute;
+
+    top:20px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:rgba(255,255,255,0.55);
+
+    z-index:20;
+
+    font-size:13px;
+
+    letter-spacing:3px;
+}
+
+/* CURSOR */
+
+#typingText::after{
+
+    content:"|";
+
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+
+    0%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:0;
+    }
+
+    100%{
+        opacity:1;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .centerText h1{
+
+        font-size:2.7rem;
+    }
+
+    .centerText p{
+
+        font-size:1rem;
+
+        padding:0 25px;
+
+        line-height:1.7;
+
+        max-width:95%;
+    }
+
+    .musicBtn{
+
+        width:80%;
+
+        font-size:1rem;
+
+        padding:14px;
+    }
+
+    .info{
+
+        font-size:11px;
+
+        padding:0 15px;
+    }
+}
